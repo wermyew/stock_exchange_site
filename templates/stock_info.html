@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Stock info</h1>
+    <ul>
+        <li>Ticker: {{ stock.ticker }}</li>
+        <li>Name: {{ stock.name }}</li>
+        <li>Price: {{ stock.price }}</li>
+        <li>Volume: {{ stock.volume }}</li>
+    </ul>
+
+    {% if user and (user.role == "admin" or user.role == "trader") %}
+        <p><a href="/stock/{{ stock.id }}/edit"><button>Редактировать</button></a></p>
+    {% endif %}
+
+    <a href="/stocks">Back</a>
+{% endblock %}

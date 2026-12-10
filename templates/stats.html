@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Stats</h1>
+
+  <table>
+    <tr>
+      <th>Показатель</th>
+      <th>Среднее</th>
+      <th>Сумма</th>
+    </tr>
+
+    <tr>
+      <td>Цена (Price)</td>
+      <td>{{ stats[0].avg | round(2) }}</td>
+      <td>{{ stats[0].sum | round(2) }}</td>
+    </tr>
+
+    <tr>
+      <td>Объём (Volume)</td>
+      <td>{{ stats[1].avg | round(2) }}</td>
+      <td>{{ stats[1].sum }}</td>
+    </tr>
+  </table>
+
+  <a href="/stocks">Back</a>
+{% endblock %}

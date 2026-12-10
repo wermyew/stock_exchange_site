@@ -1,0 +1,81 @@
+/* цветовая схема из 2–3 цветов, глобальные переменные */
+:root {
+    --color-main: #2c3e50; /* темно-синий */
+    --color-bg: #f4f4f4; /* светло-серый */
+    --color-accent: #27ae60; /* зеленый */
+}
+
+/* тело документа; стили, которые наследуются большинством вложенных элементов */
+body {
+    background-color: var(--color-bg); /* var достаёт значение из переменной */
+    font-family: sans-serif; /* специальный шрифт */
+}
+
+/* flexbox */
+nav {
+    background-color: var(--color-main);
+    color: white;
+    padding: 10px; /* отступ */
+    display: flex;
+    justify-content: space-between; /* элементы по краям */
+    align-items: center; /* по вертикали по центру */
+}
+
+/* ссылки <a> */
+nav a {
+    color: white;
+    margin-right: 15px; /* отступ между ссылками */
+    text-decoration: none; /* убираем подчеркивание ссылок */
+}
+
+/* оформление таблиц */
+table {
+    border-collapse: collapse; /* двойные рамки в одинарные */
+    width: 100%; /* на всю ширину */
+    margin-bottom: 20px; /* отступ снизу */
+    border-radius: 8px; /* скругление */
+    overflow: hidden; /* чтобы углы таблицы были скруглены */
+}
+
+th, td {
+    border: 1px solid #ccc; /* границы */
+    padding: 10px; /* отступы */
+    text-align: left; /* текст по левому краю */
+}
+
+th {
+    background-color: #ddd; /* серый фон заголовков */
+}
+
+/* оформление форм и кнопок в едином стиле */
+form {
+    margin-bottom: 15px;
+}
+
+/* поля ввода */
+input {
+    padding: 8px;
+    border: 1px solid #ccc; /* рамки */
+    border-radius: 4px; /* скругления */
+}
+
+/* кнопки */
+button {
+    background-color: var(--color-accent);
+    color: white; /* белый текст */
+    padding: 8px 15px; /* 8 пикселей по вертикали, 15 - по горизонтали */
+    border: none; /* убирает стандартную серую рамку браузера */
+    border-radius: 4px; /* кнопки тоже скругленные */
+    cursor: pointer; /* курсор превращается в "руку" */
+}
+
+/* выделение сообщений об ошибке(class = "error")/успехе */
+.error {
+    color: #e74c3c; /* красный */
+    font-weight: bold; /* жирный текст */
+}
+
+.success {
+    color: var(--color-accent);
+    font-weight: bold;
+}

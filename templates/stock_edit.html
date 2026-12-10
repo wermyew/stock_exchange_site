@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Edit Stock</h1>
+
+    <form method="post" action="/stock/{{ stock.id }}/edit">
+        <label>Price: <input type="number" name="price" value="{{ stock.price }}"></label><br>
+        <label>Volume: <input type="number" name="volume" value="{{ stock.volume }}"></label><br>
+        <button type="submit">Save</button>
+    </form>
+    <a href="/stocks">Back</a>
+{% endblock %}

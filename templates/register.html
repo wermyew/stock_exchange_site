@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Регистрация</h1>
+
+  {% if error == 'exists' %}
+    <p class="error">Этот логин уже занят. Придумайте другой.</p>
+  {% elif error %}
+    <p class="error">{{ error }}</p>
+  {% endif %}
+
+  <form method="post" action="/api/register">
+    <label>Логин: <input type="text" name="username" required></label><br><br>
+    <label>Пароль: <input type="password" name="password" required></label><br><br>
+    <button type="submit">Зарегистрироваться</button>
+  </form>
+  <p><a href="/login">Уже есть аккаунт? Войти</a></p>
+{% endblock %}

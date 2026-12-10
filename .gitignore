@@ -1,0 +1,29 @@
+# Виртуальное окружение (venv)
+venv/
+.venv/
+env/
+
+# Кэш Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Базы данных (если используешь SQLite)
+*.db
+*.sqlite
+*.sqlite3
+
+# Переменные окружения (секретные ключи, пароли)
+.env
+
+# Папка с загруженными файлами (ETL)
+data/uploads/
+
+# Кэш тестов
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Настройки IDE (PyCharm / VS Code)
+.idea/
+.vscode/

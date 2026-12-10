@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h1>Stock</h1>
+
+  {% if user and (user.role == "admin" or user.role == "trader") %}
+    <p><a href="/stocks/create"><button>Создать новую акцию</button></a></p>
+  {% endif %}
+
+    <table border=1>
+      <tr>
+        <th>id</th>
+        <th>ticker</th>
+        <th>name</th>
+        <th>price</th>
+        <th>volume</th>
+      </tr>
+
+      {% for stock in stocks %}
+      <tr>
+        <td>{{ stock.id }}</td>
+        <td><a href="/stock/{{ stock.id }}">{{ stock.ticker }}</a></td>
+        <td>{{ stock.name }}</td>
+        <td>{{ stock.price }}</td>
+        <td>{{ stock.volume }}</td>
+
+        {% if user and user.role == "admin" %}
+        <td>
+          <form method="post" action="/stocks/{{ stock.id }}/delete" style="display: inline;">
+            <button type="submit" onclick="return confirm('Вы уверены, что хотите удалить акцию?')">Удалить</button>
+          </form>
+        </td>
+        {% endif %}
+      </tr>
+      {% endfor %}
+    </table>
+  <a href="/stats">Stats</a>
+{% endblock %}

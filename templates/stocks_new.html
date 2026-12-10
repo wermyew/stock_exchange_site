@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h1>Новая акция</h1>
+
+    <form id="stock-form" novalidate> <!-- id, чтобы js смог найти форму, отключаем встроенную браузерную валидацию -->
+        <label>Тикер: <input type="text" name="ticker"></label><br><br>
+        <label>Название: <input type="text" name="name"></label><br><br>
+        <label>Цена: <input type="number" step="0.01" name="price" value="0"></label><br><br>
+        <label>Оборот: <input type="number" name="volume" value="0"></label><br><br>
+        <button type="submit">Создать</button>
+    </form>
+    <div id="stock-message"></div> <!-- сюда js будет выводить ответ от сервера -->
+
+    <script>
+        const form = document.getElementById('stock-form');
+        const button = form.querySelector('button[type="submit"]');
+        const message = document.getElementById('stock-message');
+
+        const fieldsNames = {
+            ticker: 'Тикер',
+            name: 'Название',
+            price: 'Цена',
+            volume: 'Оборот'
+        }
+
+        function validationMessage(error) {
+            const field = error.loc[error.loc.length - 1];
+            const label = fieldsNames[field] || 'Данные';
+            if (error.type === 'missing') {
+                return label + ': заполните данные';
+            }
+            if (field === 'ticker') {
+                return label + ': введите строку длиной от 1 до 10 символов';
+            }
+            if (field === 'name') {
+                return label + ': введите строку длиной от 1 до 100 символов';
+            }
+            if (field === 'price') {
+                return label + ': введите число больше нуля';
+            }
+            if (field === 'volume') {
+                return label + ': введите целое число';
+            }
+            return label + ': неверное значение';
+        }
+
+        form.addEventListener('submit', async function (event) {
+            console.log("Начало event listener");
+            event.preventDefault();
+            button.disabled = true;
+
+            message.className = '';
+            message.textContent = 'Отправка...';
+
+            console.log("Перед фором");
+
+            const data = {};
+            const fieldsToSend = ['ticker', 'name', 'price', 'volume'];
+
+            for (const field of fieldsToSend) {
+                const value = form.elements[field].value;
+
+                if (field === 'price') {
+                    data[field] = parseFloat(value) || 0;
+                } else if (field === 'volume') {
+                    data[field] = parseInt(value) || 0;
+                } else {
+                    data[field] = value;
+                }
+            }
+            console.log("Перед запросом");
+
+            try {
+                const response = await fetch('/api/stocks', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(data)
+                });
+
+                console.log("После запроса");
+
+                const result = response.headers.get('content-type')?.includes('json') ? await response.json() : null;
+
+                if (response.ok) {
+                    message.className = 'success';
+                    message.textContent = 'Акция создана';
+                } else {
+                    message.className = 'error';
+                    if (response.status === 422 && Array.isArray(result?.detail)) {
+                        message.textContent = result.detail.map(validationMessage).join('\n');
+                    } else {
+                        message.textContent = typeof result?.detail === 'string' ? result.detail : 'Не удалось создать акцию';
+                    }
+                }
+            } catch (error) {
+                message.className = 'error';
+                message.textContent = 'Не удалось связаться с сервером';
+            } finally {
+                button.disabled = false;
+            }
+        });
+    </script>
+{% endblock %}
